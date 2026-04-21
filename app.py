@@ -14,6 +14,73 @@ st.set_page_config(
     layout="wide",
 )
 
+st.markdown("""
+<style>
+/* ── Fondo y fuente base ── */
+.stApp { background-color: #0e1117; }
+html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+
+/* ── Ocultar decoración Streamlit ── */
+#MainMenu, footer, header { visibility: hidden; }
+
+/* ── Título principal ── */
+h1 { font-size: 1.8rem !important; letter-spacing: -0.5px; }
+@media (max-width: 768px) { h1 { font-size: 1.3rem !important; } }
+
+/* ── Tarjetas de métricas ── */
+[data-testid="metric-container"] {
+    background: #1c1f26;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    border: 1px solid #2a2d35;
+}
+/* River — borde rojo */
+[data-testid="column"]:first-child [data-testid="metric-container"] {
+    border-left: 4px solid #cc0000;
+}
+/* Boca — borde azul */
+[data-testid="column"]:last-child [data-testid="metric-container"] {
+    border-left: 4px solid #003087;
+}
+[data-testid="stMetricValue"] { font-size: 2rem !important; font-weight: 700; }
+@media (max-width: 768px) {
+    [data-testid="stMetricValue"] { font-size: 1.4rem !important; }
+}
+
+/* ── Bloque central "quién es el padre" ── */
+[data-testid="column"]:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ── Tabs ── */
+[data-testid="stTabs"] button {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.8rem;
+}
+@media (max-width: 768px) {
+    [data-testid="stTabs"] button { font-size: 0.72rem; padding: 0.3rem 0.5rem; }
+}
+
+/* ── Sidebar ── */
+[data-testid="stSidebar"] {
+    background-color: #13161e;
+    border-right: 1px solid #2a2d35;
+}
+[data-testid="stSidebar"] .stSlider > div { padding-top: 0.2rem; }
+[data-testid="stSidebar"] h2 { font-size: 0.85rem !important; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── Dataframe ── */
+[data-testid="stDataFrame"] { border-radius: 8px; overflow: hidden; }
+
+/* ── Divider ── */
+hr { border-color: #2a2d35 !important; margin: 0.8rem 0; }
+</style>
+""", unsafe_allow_html=True)
+
 FILTER_GROUPS = {
     "Copa Libertadores":    {"libertadores_final", "libertadores_groups", "libertadores_qf", "libertadores_r16", "libertadores_sf"},
     "Torneo local":         {"pro_league", "pro_league_playoff", "amateur_league"},
